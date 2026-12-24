@@ -367,7 +367,7 @@ const projectDetailsData = {
       'Created a sunrise and sunset tracker, map view, and weather-based background animations.'
     ],
     github: 'https://github.com/Pramod3570955/https-github.com-PramodShah-SkyGuru',
-    image: 'assets/images/weather_app.jpg'
+    image: 'assets/images/weather_app.jpg?v=2.4'
   }
 };
 
