@@ -1,7 +1,7 @@
 # Pramod Kumar Shah Sudi - Developer Portfolio
 
 [![Portfolio Status](https://img.shields.io/badge/Status-Live-emerald?style=for-the-badge)](https://Pramod3570955.github.io/portfolio/)
-[![LeetCode](https://img.shields.io/badge/LeetCode-200%2B_Solved-ffa116?style=for-the-badge&logo=leetcode)](https://leetcode.com/u/Pramod955)
+[![LeetCode](https://img.shields.io/badge/LeetCode-500%2B_Solved-ffa116?style=for-the-badge&logo=leetcode)](https://leetcode.com/u/Pramod955)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Pramod_Shah-0077b5?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/pramod-shah-6b8b983b0)
 [![GitHub](https://img.shields.io/badge/GitHub-Pramod3570955-181717?style=for-the-badge&logo=github)](https://github.com/Pramod3570955)
 
@@ -16,7 +16,9 @@ Welcome to the official portfolio website repository of **Pramod Kumar Shah Sudi
 - **Modern Glassmorphic UI/UX**: Designed with dark cyber tech aesthetics, responsive CSS grid/flex layouts, and Google Fonts (Outfit, Plus Jakarta Sans, Fira Code).
 - **Interactive Typing & Canvas Background**: HTML5 particle matrix background and dynamic typewriter effects.
 - **Skills & Category Filter**: Interactive filtering for Languages, Web Dev, Cloud & DB, and Core Competencies with animated progress indicators.
-- **Competitive Programming Dashboard**: Showcase for 200+ solved LeetCode problems (Arrays, Two Pointers, Trees, Strings), HackerRank 50+ logic badges, and Coding Ninjas hackathons.
+- **Competitive Programming Dashboard**: Showcase for 500+ solved LeetCode problems (Arrays, Two Pointers, Trees, Strings), HackerRank 50+ logic badges, and Coding Ninjas hackathons.
+- **Certifications Lightbox Viewer**: Interactive modal for AWS Academy Cloud Foundations (20 hours, Aug 2026, Credly badge), Vibe2Ship Hackathon, and Simplilearn Software Testing certificates.
+- **AI Portfolio Assistant**: Floating 3D robot assistant with cursor tracking, chat interface, quick chips, and section navigation.
 - **Project Detail Modals**: Interactive modals detailing architectural blueprints and source links for hackathon, academic, and personal projects.
 - **Interactive Resume Viewer**: Embedded modal viewer with print/download capabilities.
 - **Light / Dark Mode**: Persistent theme switcher using local storage.
@@ -27,26 +29,35 @@ Welcome to the official portfolio website repository of **Pramod Kumar Shah Sudi
 ## 🚀 Technical Stack
 
 - **Frontend**: HTML5, CSS3 (Vanilla CSS with Custom Design Tokens & Glassmorphism), JavaScript (ES6+)
-- **Languages**: Java, C++, JavaScript, SQL
-- **Web & Frameworks**: React, RESTful APIs, Dynamic UI
+- **Programming Languages**: Java, C++, JavaScript, SQL
+- **CS Fundamentals**: Data Structures and Algorithms (DSA), Object-Oriented Programming (OOP), Problem Solving
+- **Web Development**: React, Node.js, Express, Vite, HTML5, CSS3, REST APIs, API Integration, Full-Stack Development
 - **Cloud & Databases**: Amazon Web Services (AWS), MySQL
-- **Core Competencies**: Data Structures & Algorithms (DSA), Software Testing & QA, Object-Oriented Programming (OOP)
+- **Software Testing**: Unit Testing, Quality Assurance
 
 ---
 
 ## 📁 Projects Featured
 
 1. **LifeSaver AI** (Hackathon Project)
-   - *Tech*: React, JavaScript, AWS Cloud, REST API
-   - AI-driven healthcare telemetry web application processing real-time sensor streams with minimized network latency and AWS auto-scaling blueprints.
+   - *Tech*: JavaScript, Node.js, Express, REST APIs, Gemini API
+   - AI productivity web app built for the Vibe2Ship hackathon with weighted task prioritization, scheduling, deadline-risk prediction, Express REST APIs, and Gemini API conversational coaching.
 
 2. **Construction Building Software** (Academic Project)
-   - *Tech*: Java, MySQL, OOP Principles
-   - Comprehensive ERP management solution using Java OOP paradigms and secure MySQL relational database schema for resource allocations and material tracking.
+   - *Tech*: Java, MySQL, OOP
+   - Construction management application built in Java using OOP principles with a MySQL database schema for resource allocation, material records, transactions, and inventory tracking validation modules.
 
-3. **Weather Application** (Personal Project)
-   - *Tech*: C++, React, REST APIs
-   - Multi-tiered weather analytics architecture linking React frontend hooks directly to low-level C++ geolocation JSON payload parsing.
+3. **SkyGuru Weather App** (Personal Project)
+   - *Tech*: React, JavaScript, Vite, CSS3, OpenWeatherMap API
+   - Responsive React weather application featuring global forecasts, geocoding city search, device geolocation, saved favorite cities, sunrise/sunset tracker, map view, and weather-based background animations.
+
+---
+
+## 🏆 Certifications
+
+- **AWS Academy Graduate - Cloud Foundations - Training Badge** (20 hours) | Aug 28, 2026 | [Verify on Credly](https://www.credly.com/go/lD7Az1XV)
+- **Vibe2Ship - India's Biggest Vibe Coding Hackathon** (Coding Ninjas & Google for Developers)
+- **Introduction to Software Testing** (Simplilearn SkillUp — Unit Testing, Quality Assurance, and Bug Validation)
 
 ---
 

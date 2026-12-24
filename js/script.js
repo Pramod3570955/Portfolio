@@ -56,10 +56,10 @@ function initTypingEffect() {
 
   const phrases = [
     'Full-Stack Web Developer',
-    'LeetCode 200+ Solved | DSA Explorer',
+    'LeetCode 500+ Solved | DSA Explorer',
     'Java & C++ Problem Solver',
-    'Cloud & AWS Infrastructure Enthusiast',
-    'B.Tech CSE @ Parul University'
+    'AWS Cloud Foundations Certified',
+    'Seeking SDE Intern Role • B.Tech CSE'
   ];
 
   let phraseIdx = 0;
@@ -328,43 +328,43 @@ function initAnimatedCounters() {
 const projectDetailsData = {
   lifesaver: {
     title: 'LifeSaver AI',
-    subtitle: 'AI-Driven Smart Task Rescuing & Focus Coach',
+    subtitle: 'AI Productivity Web App & Conversational Coach',
     category: 'Hackathon Project',
-    tech: ['React', 'JavaScript', 'AWS Cloud', 'RESTful API', 'Supportive AI Vibe'],
-    description: `LifeSaver AI is a smart task management and focus rescue platform designed to reduce procrastination and last-minute stress. Featuring an empathetic AI coach named "Vibe", an interactive Urgency Heat Gauge, and real-time commitment tracking.`,
+    tech: ['JavaScript', 'Node.js', 'Express', 'REST APIs', 'Gemini API'],
+    description: `An AI productivity web app built for the Vibe2Ship hackathon to tackle procrastination and missed deadlines. Features weighted task prioritization, scheduling, deadline-risk prediction, and conversational coaching powered by the Gemini API.`,
     highlights: [
-      'Engineered an AI-driven responsive web application using React and JavaScript for dynamic task urgency scoring.',
-      'Integrated "Vibe" supportive AI coach module to provide personalized encouragement and focus session adjustments.',
-      'Architected deployment blueprints using AWS cloud infrastructure components with low-latency API integration.'
+      'Built an AI productivity web app to tackle procrastination and missed deadlines for the Vibe2Ship hackathon.',
+      'Implemented weighted task prioritization (urgency, importance, time required), scheduling, and deadline-risk prediction.',
+      'Developed Express REST APIs for tasks, schedules, and habits, and integrated the Gemini API for conversational coaching.'
     ],
     github: 'https://github.com/Pramod3570955',
     liveDemo: 'https://lifesaver-ai-532111624600.asia-southeast1.run.app/',
     image: 'assets/images/lifesaver_ai.jpg'
   },
   construction: {
-    title: 'Building Construction Planner',
-    subtitle: 'Enterprise Management Workspace & EVM Analytics',
+    title: 'Construction Building Software',
+    subtitle: 'Java & MySQL Construction Management Application',
     category: 'Academic Project',
-    tech: ['Java', 'MySQL', 'OOP Principles', 'EVM Analytics', 'BIM & Stock Alerts'],
-    description: `An enterprise executive command dashboard tailored for construction site operations and multi-project management. Features real-time progress telemetry, EVM S-Curve cost analytics, risk matrix heatmaps, stock reorder threshold alerts, and site milestone scheduling.`,
+    tech: ['Java', 'MySQL', 'OOP'],
+    description: `A construction management application built in Java using Object-Oriented Programming principles, backed by a MySQL database schema for resource allocation, material records, transactions, and inventory validation.`,
     highlights: [
-      'Designed a comprehensive Executive Command Dashboard executing OOP paradigms and modular Java backend logic.',
-      'Programmed secure database schemas in MySQL to handle complex tabular structures, EVM financial metrics, and stock alerts.',
-      'Formulated structural data validation modules to cross-verify resource quantities, material reorders, and milestone schedules.'
+      'Developed a construction management application in Java using Object-Oriented Programming principles.',
+      'Designed a MySQL database schema for construction resource allocation, material records, and transactions.',
+      'Built data validation modules to cross-check resource quantities and improve inventory tracking.'
     ],
     github: 'https://github.com/Pramod3570955',
     image: 'assets/images/construction.jpg'
   },
   weather: {
-    title: 'SkyGuru Weather',
-    subtitle: 'C++ Computation Engine + React Frontend Integration',
+    title: 'SkyGuru Weather App',
+    subtitle: 'Responsive React Weather & Forecast Platform',
     category: 'Personal Project',
-    tech: ['React', 'C++', 'REST APIs', 'World Radar', 'Celestial Cycle'],
-    description: `SkyGuru is an advanced weather analytics platform created by Pramod Shah. It pairs high-performance low-level C++ geolocation string payload parsing with an interactive React frontend showcasing live weather radar, celestial cycles (Sun & Moon), hourly/7-day forecasts, and real-time precipitation metrics.`,
+    tech: ['React', 'JavaScript', 'Vite', 'CSS3', 'OpenWeatherMap API'],
+    description: `A responsive React weather application showing current weather and forecasts for cities worldwide, featuring geocoding search, device geolocation, saved favorite cities, sunrise/sunset tracking, map view, and weather-based background animations.`,
     highlights: [
-      'Conceptualized a multi-tiered architecture linking frontend React hooks directly to backend C++ parsing computation metrics.',
-      'Implemented real-time world location radar, celestial sun/moon cycle tracking, and detailed hourly weather metrics.',
-      'Constructed automated algorithms to handle geolocation JSON string parsing payload arrays natively inside low-level data blocks.'
+      'Built a responsive React application showing current weather and forecasts for cities worldwide.',
+      'Added city search with geocoding, device geolocation, saved favorite cities, and persistent unit settings.',
+      'Created a sunrise and sunset tracker, map view, and weather-based background animations.'
     ],
     github: 'https://github.com/Pramod3570955/https-github.com-PramodShah-SkyGuru',
     image: 'assets/images/weather_app.jpg'
@@ -438,18 +438,34 @@ function initCertModals() {
   const certImg = document.getElementById('cert-modal-img');
   const certTitle = document.getElementById('cert-modal-title');
   const certDesc = document.getElementById('cert-modal-desc');
+  const certActions = document.getElementById('cert-modal-actions');
 
   if (!certModal) return;
 
   document.querySelectorAll('.cert-card').forEach((card) => {
-    card.addEventListener('click', () => {
+    card.addEventListener('click', (e) => {
+      // Allow clicking verify badge links directly without opening the lightbox
+      if (e.target.closest('a.cert-verify-link')) return;
+
       const imgEl = card.querySelector('.cert-img');
       const titleEl = card.querySelector('h3');
       const descEl = card.querySelector('.cert-content p');
+      const verifyUrl = card.getAttribute('data-verify-url');
+      const verifyLabel = card.getAttribute('data-verify-label') || 'Verify Credential';
 
       if (imgEl && certImg) certImg.src = imgEl.src;
       if (titleEl && certTitle) certTitle.textContent = titleEl.textContent;
       if (descEl && certDesc) certDesc.textContent = descEl.textContent;
+
+      if (certActions) {
+        if (verifyUrl) {
+          certActions.innerHTML = `<a href="${verifyUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt"></i> ${verifyLabel}</a>`;
+          certActions.style.display = 'flex';
+        } else {
+          certActions.innerHTML = '';
+          certActions.style.display = 'none';
+        }
+      }
 
       certModal.classList.add('active');
     });
@@ -867,7 +883,7 @@ function initAIRobotAssistant() {
     // 1. Navigation Commands
     if (q.includes('show me projects') || q.includes('go to projects') || q === 'projects' || q === 'project' || q.includes('view projects')) {
       return {
-        text: `Navigating you directly to Pramod's <strong>Featured Projects</strong> section! Here you can find LifeSaver AI, Building Construction Planner, and SkyGuru Weather.`,
+        text: `Navigating you directly to Pramod's <strong>Featured Projects</strong> section! Here you can find LifeSaver AI, Construction Building Software, and SkyGuru Weather App.`,
         actions: [
           { text: '📂 Projects Section', scroll: '#projects' },
           { text: '🚀 Launch LifeSaver AI', url: 'https://lifesaver-ai-532111624600.asia-southeast1.run.app/' }
@@ -878,7 +894,7 @@ function initAIRobotAssistant() {
 
     if (q.includes('show me skills') || q.includes('go to skills') || q === 'skills' || q.includes('view skills')) {
       return {
-        text: `Scrolling down to the <strong>Technical Skills</strong> section! You can explore Pramod's proficiency in Java, C++, React, SQL, AWS, and DSA.`,
+        text: `Scrolling down to the <strong>Technical Skills</strong> section! You can explore Pramod's proficiency in Java, C++, JavaScript, React, Node.js, Express, Vite, SQL/MySQL, AWS, and DSA.`,
         actions: [
           { text: '🛠️ Skills Section', scroll: '#skills' }
         ],
@@ -910,7 +926,7 @@ function initAIRobotAssistant() {
     // 2. Greetings
     if (/^(hi|hello|hey|greetings|hola|namaste|sup|yo)\b/i.test(q)) {
       return {
-        text: `Hello! 👋 I'm Pramod's personal AI Assistant. How can I help you today? I can answer questions about Pramod's <strong>skills</strong>, <strong>projects</strong>, <strong>200+ LeetCode solutions</strong>, or guide you through his portfolio!`,
+        text: `Hello! 👋 I'm Pramod's personal AI Assistant. How can I help you today? I can answer questions about Pramod's <strong>skills</strong>, <strong>projects</strong>, <strong>500+ LeetCode solutions</strong>, <strong>AWS certification</strong>, or guide you through his portfolio!`,
         actions: [
           { text: '⚡ Who is Pramod?', query: 'Who is Pramod?' },
           { text: '💼 His Projects', query: 'Show me his projects' },
@@ -922,8 +938,8 @@ function initAIRobotAssistant() {
     // 3. Who is Pramod / About / Background / Location
     if (q.includes('who is pramod') || q.includes('who are you') || q.includes('about') || q.includes('bio') || q.includes('profile') || q.includes('tell me about')) {
       return {
-        text: `<strong>Pramod Kumar Shah Sudi</strong> is an ambitious Computer Science & Engineering undergraduate at <strong>Parul University</strong> (Current CGPA: <strong>8.09 / 10.00</strong>) based in <strong>Vadodara, Gujarat, India</strong>.<br><br>
-        He is a dedicated problem solver with over <strong>200+ algorithmic solutions on LeetCode</strong>, passionate about architecting scalable full-stack web applications, cloud backends with AWS, and low-level C++ parsing engines.`,
+        text: `<strong>Pramod Kumar Shah Sudi</strong> is a Computer Science & Engineering undergraduate at <strong>Parul University</strong> (B.Tech, expected May 2028 | CGPA: <strong>8.09 / 10.00</strong>) based in <strong>Vadodara, Gujarat, India</strong>.<br><br>
+        He has solved <strong>500+ LeetCode problems</strong>, earned the <strong>AWS Academy Cloud Foundations Training Badge</strong>, and builds full-stack projects using JavaScript, React, Node.js, Java, and MySQL. He is seeking a <strong>Software Development Engineer (SDE) Intern</strong> role.`,
         actions: [
           { text: '👤 About Section', scroll: '#about' },
           { text: '💼 View Projects', scroll: '#projects' },
@@ -933,12 +949,12 @@ function initAIRobotAssistant() {
     }
 
     // 4. LifeSaver AI Specific
-    if (q.includes('lifesaver') || q.includes('healthcare') || q.includes('vibe')) {
+    if (q.includes('lifesaver') || q.includes('healthcare') || q.includes('vibe') || q.includes('gemini')) {
       return {
-        text: `<strong>LifeSaver AI</strong> is an AI-driven smart task rescuing and focus platform built by Pramod!<br><br>
-        • <strong>Tech Stack</strong>: React, JavaScript, AWS Cloud, RESTful APIs.<br>
-        • <strong>Key Features</strong>: Features an empathetic AI coach named "Vibe", a real-time Urgency Heat Gauge, dynamic task urgency scoring, and cloud auto-scaling.<br>
-        • <strong>Live Demo</strong>: Deployed and running live on Google Cloud!`,
+        text: `<strong>LifeSaver AI</strong> is an AI productivity web app built for the <strong>Vibe2Ship hackathon</strong> to tackle procrastination and missed deadlines!<br><br>
+        • <strong>Tech Stack</strong>: JavaScript, Node.js, Express, REST APIs, Gemini API.<br>
+        • <strong>Key Features</strong>: Weighted task prioritization (urgency, importance, time required), scheduling, deadline-risk prediction, Express REST APIs for tasks/schedules/habits, and Gemini API conversational coaching.<br>
+        • <strong>Live Demo</strong>: Deployed and running live!`,
         actions: [
           { text: '🚀 Launch LifeSaver AI ↗', url: 'https://lifesaver-ai-532111624600.asia-southeast1.run.app/' },
           { text: '📂 Projects Section', scroll: '#projects' }
@@ -947,12 +963,11 @@ function initAIRobotAssistant() {
     }
 
     // 5. SkyGuru Weather Specific
-    if (q.includes('skyguru') || q.includes('weather')) {
+    if (q.includes('skyguru') || q.includes('weather') || q.includes('openweathermap') || q.includes('vite')) {
       return {
-        text: `<strong>SkyGuru Weather</strong> is an advanced weather analytics platform engineered by Pramod!<br><br>
-        • <strong>Tech Stack</strong>: React, C++, REST APIs, JSON Parsing.<br>
-        • <strong>Architecture</strong>: Multi-tiered system linking React frontend hooks directly to low-level C++ parsing computation metrics for high performance.<br>
-        • <strong>Features</strong>: Live radar, celestial Sun & Moon cycle tracking, and hourly/7-day forecast analytics.`,
+        text: `<strong>SkyGuru Weather App</strong> is a responsive React weather application showing current weather and forecasts for cities worldwide!<br><br>
+        • <strong>Tech Stack</strong>: React, JavaScript, Vite, CSS3, OpenWeatherMap API.<br>
+        • <strong>Features</strong>: City search with geocoding, device geolocation, saved favorite cities, persistent unit settings, sunrise & sunset tracker, map view, and weather-based background animations.`,
         actions: [
           { text: '⭐ View GitHub Repo ↗', url: 'https://github.com/Pramod3570955/https-github.com-PramodShah-SkyGuru' },
           { text: '📂 Projects Section', scroll: '#projects' }
@@ -963,9 +978,9 @@ function initAIRobotAssistant() {
     // 6. Construction Building Software Specific
     if (q.includes('construction') || q.includes('building planner') || q.includes('erp')) {
       return {
-        text: `<strong>Building Construction Planner</strong> is an enterprise management software tailored for construction sites and multi-project operations.<br><br>
-        • <strong>Tech Stack</strong>: Java, MySQL, OOP Principles.<br>
-        • <strong>Features</strong>: Executive Command Dashboard with EVM S-Curve cost analytics, risk matrix heatmaps, material stock reorder alerts, and localized inventory tracking.`,
+        text: `<strong>Construction Building Software</strong> is a construction management application developed in Java using Object-Oriented Programming principles.<br><br>
+        • <strong>Tech Stack</strong>: Java, MySQL, OOP.<br>
+        • <strong>Features</strong>: MySQL database schema for construction resource allocation, material records, and transactions, plus data validation modules to cross-check resource quantities and improve inventory tracking.`,
         actions: [
           { text: '📂 Projects Section', scroll: '#projects' }
         ]
@@ -976,9 +991,9 @@ function initAIRobotAssistant() {
     if (q.includes('project') || q.includes('work') || q.includes('built') || q.includes('apps') || q.includes('application')) {
       return {
         text: `Pramod has engineered 3 core featured projects:<br><br>
-        1. <strong>LifeSaver AI</strong> (Hackathon Project): AI-driven task rescuing & focus coach with "Vibe" AI assistant.<br>
-        2. <strong>Building Construction Planner</strong> (Academic Project): Enterprise Java & MySQL ERP with EVM S-Curve analytics.<br>
-        3. <strong>SkyGuru Weather</strong> (Personal Project): C++ computation engine linked to a modern React frontend with live radar.`,
+        1. <strong>LifeSaver AI</strong> (Hackathon Project): AI productivity app with Express REST APIs, weighted prioritization, and Gemini API coaching.<br>
+        2. <strong>Construction Building Software</strong> (Academic Project): Java, MySQL & OOP management app with resource allocation and inventory validation.<br>
+        3. <strong>SkyGuru Weather App</strong> (Personal Project): Responsive React, Vite & OpenWeatherMap API app with geocoding, map view, and animations.`,
         actions: [
           { text: '🚀 Launch LifeSaver AI ↗', url: 'https://lifesaver-ai-532111624600.asia-southeast1.run.app/' },
           { text: '📂 Explore Projects Section', scroll: '#projects' }
@@ -990,9 +1005,9 @@ function initAIRobotAssistant() {
     if (q.includes('java') || q.includes('oop')) {
       return {
         text: `Pramod possesses strong expertise in <strong>Java</strong> and <strong>Object-Oriented Programming (OOP)</strong>:<br><br>
-        • Applied OOP paradigms to design enterprise solutions like the <strong>Building Construction Planner</strong>.<br>
-        • Implements complex algorithms, trees, arrays, and two-pointer tracking questions on LeetCode utilizing Java.<br>
-        • Proficient in secure database integration with MySQL and multi-threaded business logic.`,
+        • Developed <strong>Construction Building Software</strong> in Java using OOP principles and MySQL.<br>
+        • Solved <strong>500+ LeetCode problems</strong> on Arrays, Two Pointers, Trees, and Strings using Java and C++.<br>
+        • Proficient in database integration, data validation modules, and clean modular architecture.`,
         actions: [
           { text: '🛠️ View Skills', scroll: '#skills' },
           { text: '🏆 LeetCode Stats', scroll: '#competitive' }
@@ -1004,9 +1019,9 @@ function initAIRobotAssistant() {
     if (q.includes('dsa') || q.includes('leetcode') || q.includes('algorithm') || q.includes('hackerrank') || q.includes('coding') || q.includes('problem')) {
       return {
         text: `Pramod is a proven algorithmic problem solver:<br><br>
-        • <strong>LeetCode</strong>: Solved <strong>200+ questions</strong> focusing on Arrays, Two Pointers, Trees, and Strings in Java and C++.<br>
-        • <strong>HackerRank</strong>: 50+ logic proficiency problems with multi-star milestone rankings.<br>
-        • <strong>Coding Ninjas</strong>: Active participant in competitive hackathons and coding arenas, delivering structured solutions within runtime limits.`,
+        • <strong>LeetCode</strong>: Solved <strong>500+ problems</strong> on Arrays, Two Pointers, Trees, and Strings using Java and C++.<br>
+        • <strong>HackerRank</strong>: Completed 50+ programming logic problems and earned multi-star rankings in core modules.<br>
+        • <strong>Coding Ninjas</strong>: Participated in competitive hackathons and coding contests, delivering solutions within runtime limits.`,
         actions: [
           { text: '⚡ View LeetCode Profile ↗', url: 'https://leetcode.com/u/Pramod955' },
           { text: '🏆 Coding Stats Section', scroll: '#competitive' }
@@ -1018,21 +1033,21 @@ function initAIRobotAssistant() {
     if (q.includes('sql') || q.includes('mysql') || q.includes('database')) {
       return {
         text: `Pramod is proficient in <strong>SQL and MySQL</strong>:<br><br>
-        • Programmed secure relational database schemas to handle complex tabular structures, transactions, and resource allocations.<br>
-        • Implemented structural data validation modules to cross-verify resource quantities and inventory tracking.`,
+        • Designed relational database schemas for construction resource allocation, material records, and transactions.<br>
+        • Built data validation modules to cross-check resource quantities and improve inventory tracking.`,
         actions: [
           { text: '🛠️ View Skills', scroll: '#skills' }
         ]
       };
     }
 
-    // 11. React, JavaScript & Web Development
-    if (q.includes('react') || q.includes('javascript') || q.includes('js') || q.includes('web') || q.includes('full-stack') || q.includes('frontend') || q.includes('html') || q.includes('css')) {
+    // 11. React, Node.js, Express, JavaScript & Web Development
+    if (q.includes('react') || q.includes('node') || q.includes('express') || q.includes('javascript') || q.includes('js') || q.includes('web') || q.includes('full-stack') || q.includes('frontend') || q.includes('backend') || q.includes('html') || q.includes('css')) {
       return {
         text: `Pramod is experienced in modern <strong>Full-Stack Web Development</strong>:<br><br>
-        • <strong>React</strong>: Component architecture, custom hooks, state management, and modern responsive design.<br>
-        • <strong>JavaScript (ES6+)</strong>: Asynchronous programming, DOM manipulation, and dynamic client experiences.<br>
-        • <strong>API Integration</strong>: RESTful APIs with minimized network latency, WebSocket telemetry, and cloud infrastructure.`,
+        • <strong>Frontend</strong>: React, JavaScript, Vite, HTML5, CSS3, responsive UI & animations.<br>
+        • <strong>Backend</strong>: Node.js, Express, REST APIs, and API integration (Gemini API & OpenWeatherMap API).<br>
+        • <strong>Projects</strong>: Applied across <strong>LifeSaver AI</strong> and <strong>SkyGuru Weather App</strong>.`,
         actions: [
           { text: '🛠️ Skills Section', scroll: '#skills' },
           { text: '📂 View Web Projects', scroll: '#projects' }
@@ -1043,24 +1058,25 @@ function initAIRobotAssistant() {
     // 12. C++
     if (q.includes('c++') || q.includes('cpp')) {
       return {
-        text: `Pramod uses <strong>C++</strong> for both competitive programming and high-performance computing:<br><br>
-        • Solved algorithmic tracking problems utilizing C++ standard library data structures.<br>
-        • Built the backend computation engine for <strong>SkyGuru Weather</strong> to parse geolocation JSON string payloads natively in low-level data blocks.`,
+        text: `Pramod uses <strong>C++</strong> for strong algorithmic problem solving:<br><br>
+        • Solved part of his <strong>500+ LeetCode problems</strong> focusing on Arrays, Two Pointers, Trees, and Strings using C++ and Java.<br>
+        • Strong foundation in Data Structures & Algorithms and competitive programming efficiency.`,
         actions: [
-          { text: '⭐ SkyGuru Repo ↗', url: 'https://github.com/Pramod3570955/https-github.com-PramodShah-SkyGuru' },
+          { text: '⚡ LeetCode Profile ↗', url: 'https://leetcode.com/u/Pramod955' },
           { text: '🛠️ View Skills', scroll: '#skills' }
         ]
       };
     }
 
     // 13. Cloud & AWS
-    if (q.includes('cloud') || q.includes('aws') || q.includes('amazon') || q.includes('deploy')) {
+    if (q.includes('cloud') || q.includes('aws') || q.includes('amazon') || q.includes('deploy') || q.includes('credly')) {
       return {
-        text: `Pramod has foundational expertise in <strong>Amazon Web Services (AWS)</strong>:<br><br>
-        • Architected deployment blueprints using AWS cloud components to guarantee application stability and auto-scaling.<br>
-        • Deployed cloud services for AI telemetry web applications.`,
+        text: `Pramod holds the <strong>AWS Academy Graduate - Cloud Foundations - Training Badge</strong> (20 hours, issued <strong>Aug 28, 2026</strong>)!<br><br>
+        • Covers core AWS cloud concepts, services, security, architecture, and pricing.<br>
+        • Verified digitally on Credly.`,
         actions: [
-          { text: '🛠️ Skills Section', scroll: '#skills' }
+          { text: '🏅 Verify on Credly ↗', url: 'https://www.credly.com/go/lD7Az1XV' },
+          { text: '📜 View Certifications', scroll: '#certifications' }
         ]
       };
     }
@@ -1068,9 +1084,8 @@ function initAIRobotAssistant() {
     // 14. Software Testing & QA
     if (q.includes('testing') || q.includes('qa') || q.includes('quality') || q.includes('unit test')) {
       return {
-        text: `Pramod has completed formal training and holds credentials in <strong>Software Testing & QA</strong> from Simplilearn SkillUp:<br><br>
-        • Unit testing frameworks and test case design.<br>
-        • Quality Assurance lifecycle, edge case discovery, and bug validation logic.`,
+        text: `Pramod has completed formal training in <strong>Software Testing & QA</strong> from Simplilearn SkillUp:<br><br>
+        • Unit Testing, Quality Assurance lifecycle, edge-case discovery, and bug validation logic.`,
         actions: [
           { text: '📜 View Certifications', scroll: '#certifications' }
         ]
@@ -1081,10 +1096,11 @@ function initAIRobotAssistant() {
     if (q.includes('skill') || q.includes('technolog') || q.includes('stack') || q.includes('language') || q.includes('tools')) {
       return {
         text: `Here is a summary of Pramod's technical skill set:<br><br>
-        • <strong>Languages</strong>: Java, C++, JavaScript, SQL<br>
-        • <strong>Web Development</strong>: React, Full Stack, HTML5, CSS3, REST API Integration<br>
-        • <strong>Cloud & DB</strong>: Amazon Web Services (AWS), MySQL<br>
-        • <strong>Core Competencies</strong>: Data Structures & Algorithms (200+ LeetCode), Software Testing, Object-Oriented Programming (OOP)`,
+        • <strong>Programming Languages</strong>: Java, C++, JavaScript, SQL<br>
+        • <strong>CS Fundamentals</strong>: Data Structures & Algorithms (DSA — 500+ LeetCode), OOP, Problem Solving<br>
+        • <strong>Web Development</strong>: React, Node.js, Express, Vite, HTML5, CSS3, REST APIs, API Integration, Full-Stack Development<br>
+        • <strong>Cloud & Databases</strong>: Amazon Web Services (AWS), MySQL<br>
+        • <strong>Software Testing</strong>: Unit Testing, Quality Assurance`,
         actions: [
           { text: '🛠️ View Skills Section', scroll: '#skills' }
         ]
@@ -1099,8 +1115,8 @@ function initAIRobotAssistant() {
         • <em>Parul University</em>, Vadodara, Gujarat, India (Expected: May 2028)<br>
         • <strong>Current CGPA: 8.09 / 10.00</strong><br><br>
         🏫 <strong>10+2 in Computer Engineering</strong><br>
-        • <em>Shree Mills Secondary School</em>, Biratnagar, Nepal (Graduated 2024)<br>
-        • <strong>Academic Score: 83%</strong>`,
+        • <em>Shree Mills Secondary School</em>, Biratnagar, Morang, Nepal (2024)<br>
+        • <strong>Academic Score: 83.75%</strong>`,
         actions: [
           { text: '🎓 Education Timeline', scroll: '#about' },
           { text: '📄 View Resume', resume: true }
@@ -1109,12 +1125,15 @@ function initAIRobotAssistant() {
     }
 
     // 17. Certifications & Hackathons
-    if (q.includes('certif') || q.includes('credential') || q.includes('hackathon') || q.includes('vibe2ship') || q.includes('simplilearn')) {
+    if (q.includes('certif') || q.includes('credential') || q.includes('hackathon') || q.includes('vibe2ship') || q.includes('simplilearn') || q.includes('badge')) {
       return {
-        text: `Pramod holds verified credentials & achievements:<br><br>
-        🏆 <strong>Vibe2Ship Hackathon Certificate</strong>: India's Biggest Vibe Coding Hackathon by Coding Ninjas in collaboration with <strong>Google for Developers</strong>.<br><br>
-        📜 <strong>Introduction to Software Testing</strong>: Professional Certificate of Completion by <strong>Simplilearn SkillUp</strong> (Code: 8850332).`,
+        text: `Pramod holds verified credentials & certifications:<br><br>
+        ☁️ <strong>AWS Academy Graduate - Cloud Foundations - Training Badge</strong> (20 hours | Aug 28, 2026)<br><br>
+        🏆 <strong>Vibe2Ship Hackathon Certificate</strong>: India's Biggest Vibe Coding Hackathon by Coding Ninjas & <strong>Google for Developers</strong>.<br><br>
+        📜 <strong>Introduction to Software Testing</strong>: Simplilearn SkillUp (Code: 8850332) — Unit Testing, QA & Bug Validation.<br><br>
+        💻 <strong>Value-Added Course</strong>: Web Development with React, JavaScript, and Advanced API Integration.`,
         actions: [
+          { text: '🏅 AWS Credly Badge ↗', url: 'https://www.credly.com/go/lD7Az1XV' },
           { text: '📜 View Certifications Section', scroll: '#certifications' }
         ]
       };

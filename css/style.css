@@ -970,7 +970,7 @@ a {
 /* CERTIFICATIONS SECTION */
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
 }
 
@@ -1080,6 +1080,38 @@ a {
 .cert-info p {
   color: var(--text-secondary);
   font-size: 0.9rem;
+}
+
+.cert-card-footer {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cert-verify-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+  text-decoration: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: rgba(72, 202, 228, 0.12);
+  border: 1px solid rgba(72, 202, 228, 0.3);
+  transition: all var(--transition-fast);
+}
+
+.cert-verify-link:hover {
+  background: var(--gradient-main);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-1px);
 }
 
 /* CONTACT SECTION */
@@ -2034,11 +2066,14 @@ textarea.form-control {
     grid-template-columns: 1fr;
   }
   .cert-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 768px) {
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
   .nav-links {
     position: fixed;
     top: var(--header-height);
